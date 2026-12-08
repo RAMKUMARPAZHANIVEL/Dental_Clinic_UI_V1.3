@@ -1,7 +1,30 @@
 import Link from "next/link";
-import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import { FaFacebookF, FaXTwitter, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import { FiPhone, FiMail, FiMapPin } from "react-icons/fi";
 import { practiceInfo } from "../app/utils/config";
+
+const socialLinks = [
+  {
+    icon: FaFacebookF,
+    href: "https://www.facebook.com/share/1DReBznFac/",
+    label: `${practiceInfo.name} on Facebook`,
+  },
+  {
+    icon: FaXTwitter,
+    href: "https://x.com/divi24www",
+    label: `${practiceInfo.name} on X`,
+  },
+  {
+    icon: FaInstagram,
+    href: "https://www.instagram.com/phoenxdental_chitlapakkam/",
+    label: `${practiceInfo.name} on Instagram`,
+  },
+  {
+    icon: FaLinkedinIn,
+    href: "https://www.linkedin.com/in/divya-subramanyam-dr-divya-s-divya-reddy-968411172/",
+    label: "Dr. Divya S on LinkedIn",
+  },
+];
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -27,24 +50,18 @@ export default function Footer() {
             Gentle, advanced, and affordable dental care for confident smiles.
           </p>
           <div className="flex text-gray-600">
-            <span className="inline-flex items-center justify-center min-h-[44px] min-w-[44px]">
-              <FaFacebookF className="hover:text-pink-500 cursor-pointer transition" />
-            </span>
-            <span className="inline-flex items-center justify-center min-h-[44px] min-w-[44px]">
-              <FaTwitter className="hover:text-pink-500 cursor-pointer transition" />
-            </span>
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${practiceInfo.name} on Instagram`}
-              href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=ulrhf7o"
-              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-pink-500 transition"
-            >
-              <FaInstagram />
-            </a>
-            <span className="inline-flex items-center justify-center min-h-[44px] min-w-[44px]">
-              <FaLinkedinIn className="hover:text-pink-500 cursor-pointer transition" />
-            </span>
+            {socialLinks.map(({ icon: Icon, href, label }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-pink-500 transition"
+              >
+                <Icon />
+              </a>
+            ))}
           </div>
         </div>
 
@@ -103,8 +120,8 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between text-sm text-gray-500">
           <p>© {new Date().getFullYear()} {practiceInfo.name}. All rights reserved.</p>
           <div className="flex space-x-6 mt-2 md:mt-0">
-            <span className="hover:text-pink-500 cursor-pointer">Privacy Policy</span>
-            <span className="hover:text-pink-500 cursor-pointer">Terms of Use</span>
+            <Link href="/privacy-policy" className="hover:text-pink-500 transition">Privacy Policy</Link>
+            <Link href="/terms-of-use" className="hover:text-pink-500 transition">Terms of Use</Link>
           </div>
         </div>
       </div>

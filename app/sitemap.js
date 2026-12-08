@@ -12,6 +12,8 @@ export default function sitemap() {
     { url: absoluteUrl("/contact"), lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/areas-we-serve"), lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/how-to-choose-a-dentist"), lastModified, changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl("/privacy-policy"), lastModified, changeFrequency: "yearly", priority: 0.3 },
+    { url: absoluteUrl("/terms-of-use"), lastModified, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   const serviceRoutes = services.map((service) => ({
