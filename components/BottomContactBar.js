@@ -25,7 +25,7 @@ export default function BottomContactBar() {
           className="flex flex-col items-center justify-center py-3 gap-1 active:bg-gray-50"
           aria-label={`WhatsApp ${practiceInfo.name}`}
         >
-          <FaWhatsapp className="w-5 h-5 text-green-500" />
+          <FaWhatsapp className="w-5 h-5 text-green-700" />
           <span className="text-xs font-medium text-gray-600">WhatsApp</span>
         </a>
 

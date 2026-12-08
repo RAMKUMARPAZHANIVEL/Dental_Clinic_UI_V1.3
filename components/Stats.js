@@ -55,7 +55,7 @@ function Counter({ target, label, suffix = "+", animate = true }) {
 
 export default function Stats() {
   return (
-    <section className="bg-emerald-500 text-white py-32 flex flex-col gap-12 items-center">
+    <section className="bg-emerald-700 text-white py-32 flex flex-col gap-12 items-center">
       <FadeUp delay={0.1}>
         <Counter target={Experience_count} label="Years of Experience" animate={false} />
       </FadeUp>

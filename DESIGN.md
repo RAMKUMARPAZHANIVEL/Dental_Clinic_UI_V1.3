@@ -10,13 +10,13 @@ CLAUDE.md rule: preserve the current visual identity unless an audit item requir
 
 | Token / class | Value | Used for | Contrast note |
 |---|---|---|---|
-| `primary` (Tailwind) | `#ec4899` | Headings on inner pages, buttons (`bg-primary text-white`), active nav, links, offers box, badges | White on it = **3.53:1** — fails AA for normal text (U1) |
+| `primary` (Tailwind) | `#be185d` | Headings on inner pages, buttons (`bg-primary text-white`), active nav, links, offers box, badges | White on it = **6.04:1** — passes AA (U1 fixed, Dec 2026) |
 | `pink-50` / `pink-100` / `pink-200` | Tailwind defaults | Soft section backgrounds (CTA, About "Our Story", testimonial cards) | — |
-| `pink-500` | Tailwind default | Footer title, icons | 3.53:1 on white (U1) |
+| `pink-500` | Tailwind default (`#ec4899`) | Footer icons, hover states, large decorative fills only | Decorative use only — do not use for text or interactive UI |
 | Page background | `#F8F9FA` (`bg-[#F8F9FA]`) | `<main>` on every page | — |
 | Body text | `gray-700`; headings `gray-800`; secondary `gray-600/500` | Copy | `gray-500` on `#F8F9FA` = 4.59:1 (OK, borderline) |
-| `emerald-500` | Tailwind default | Home/About stats bar (white text) | White on it = **2.54:1** (U1) |
-| `green-500` | Tailwind default | "Chat on WhatsApp" button (white text) | White on it = **2.28:1** (U1) |
+| `emerald-700` | Tailwind default (`#047857`) | Home/About stats bar (white text) | White on it = **5.48:1** (U1 fixed, Dec 2026) |
+| `green-700` | Tailwind default (`#15803d`) | "Chat on WhatsApp" button (white text) | White on it = **5.02:1** (U1 fixed, Dec 2026) |
 | `red-400/50/500`, `green-50/200/700/800` | Tailwind defaults | Form errors / success state | — |
 
 ### Typography (`next/font/google`, self-hosted)
@@ -78,8 +78,8 @@ Photos in `public/images/` are served through `next/image` on cards and heroes, 
 
 | # | Change | Audit | Notes |
 |---|---|---|---|
-| 1 | Add an accessible text/button colour, e.g. `primary-ink: #be185d` (**6.04:1** on white, 5.73:1 on `#F8F9FA`, 5.53:1 on `pink-50`). Keep `#ec4899` for large decorative fills only. | U1 | Needs Divya's approval of the slightly deeper pink. |
-| 2 | Stats bar: `emerald-700` (white text = 5.48:1). WhatsApp button: `green-700` (white text = 5.02:1). | U1 | — |
+| 1 | ~~Add an accessible text/button colour, e.g. `primary-ink: #be185d` (**6.04:1** on white, 5.73:1 on `#F8F9FA`, 5.53:1 on `pink-50`). Keep `#ec4899` for large decorative fills only.~~ **Done Dec 2026.** `primary` = `#be185d` in `tailwind.config.js`. | U1 | — |
+| 2 | ~~Stats bar: `emerald-700` (white text = 5.48:1). WhatsApp button: `green-700` (white text = 5.02:1).~~ **Done Dec 2026.** | U1 | — |
 | 3 | Add a **Call / WhatsApp** action visible above the fold on phones: phone icon in the header and a sticky bottom bar (Call · WhatsApp · Book). | U2 | Phone `tel:+919003226380`; WhatsApp `https://wa.me/919003226380`. |
 | 4 | Minimum tap target 44×44 px (24×24 absolute minimum): slider dots, footer links, social icons, nav links. Give slider dots `aria-label`s and a pause control. | U6, U7 | — |
 | 5 | Accessibility labels: `title` on the map iframe, names on icon-only links/buttons, keyboard-visible focus ring on links and buttons. | U7 | **Partly done (Task 10):** Instagram icon link and Home map link now have names. Still open for Akash: iframe `title`, slider-dot names, focus ring. |

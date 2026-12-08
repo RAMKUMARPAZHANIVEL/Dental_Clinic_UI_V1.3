@@ -76,7 +76,7 @@ export default function ContactPage() {
                 href={`https://wa.me/${practiceInfo.phone.replace(/[^0-9]/g, "")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-block bg-green-500 text-white px-5 py-2 rounded-xl text-sm hover:scale-105 transition"
+                className="mt-3 inline-block bg-green-700 text-white px-5 py-2 rounded-xl text-sm hover:scale-105 transition"
               >
                 Chat on WhatsApp
               </a>

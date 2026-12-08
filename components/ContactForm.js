@@ -79,7 +79,7 @@ export default function ContactForm() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-block bg-green-600 text-white px-5 py-3 rounded-xl text-sm font-medium hover:bg-green-700 transition"
+          className="mt-4 inline-block bg-green-700 text-white px-5 py-3 rounded-xl text-sm font-medium hover:bg-green-800 transition"
         >
           Open WhatsApp
         </a>
